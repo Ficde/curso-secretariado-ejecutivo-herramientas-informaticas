@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Herramientas informáticas</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos básicos de herramientas informáticas, sistema operativo, organización de archivos y programas de oficina para el trabajo diario.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Uso crítico de las herramientas informáticas, impacto en la eficiencia, riesgos del desorden digital y prácticas responsables de seguridad.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Situaciones reales de trabajo administrativo con herramientas informáticas: organización digital, seguridad de datos y uso eficiente de programas.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Acciones concretas para usar la computadora de forma responsable: orden digital, copias de seguridad, seguridad informática y mejora de la eficiencia laboral.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Herramientas',
+            title: 'Concepto de herramientas informáticas',
+            instruction: 'Con tus palabras: ¿qué se entiende por herramientas informáticas y para qué se utilizan?',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('herramientas informaticas') || (v.includes('herramientas') && v.includes('informatic'))) c++;
+                if (v.includes('recursos digitales') || v.includes('programas') || v.includes('aplicaciones')) c++;
+                if (v.includes('tareas') || v.includes('trabajo') || v.includes('organizar informacion') || v.includes('organizar la informacion')) c++;
+                if (v.includes('optimizar') || v.includes('eficiencia') || v.includes('agilizar')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en el uso cotidiano de la computadora para trabajar y organizar información.',
+            explanation: 'Las herramientas informáticas son recursos digitales que permiten realizar tareas, organizar información y optimizar el trabajo diario.'
+        },
+        {
+            type: 'text',
+            badge: 'Computadora',
+            title: 'Uso de la computadora en el trabajo',
+            instruction: 'Explicá por qué la computadora es una herramienta central en el ámbito laboral.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('computadora') || v.includes('equipo informatico') || v.includes('pc')) c++;
+                if (v.includes('informacion') || v.includes('procesar datos') || v.includes('procesar informacion')) c++;
+                if (v.includes('trabajo') || v.includes('ambito laboral') || v.includes('oficina')) c++;
+                if (v.includes('eficiente') || v.includes('rapidez') || v.includes('agilidad')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en cómo usás la computadora para escribir, comunicarte y organizar tareas.',
+            explanation: 'La computadora es central porque permite procesar información, comunicarse y realizar tareas de manera eficiente.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Componentes',
+            title: 'Componentes básicos del equipo',
+            instruction: 'Seleccioná los componentes básicos de un equipo informático.',
+            items: [
+                { text: 'Teclado', correct: true },
+                { text: 'Monitor', correct: true },
+                { text: 'Impresora', correct: true },
+                { text: 'Escritorio de la oficina', correct: false },
+                { text: 'Ventana del aula', correct: false }
+            ],
+            tutor: 'Pensá en los dispositivos físicos que usás para manejar la computadora.',
+            explanation: 'Teclado, monitor e impresora son componentes básicos que permiten la interacción entre el usuario y la computadora.'
+        },
+        {
+            type: 'text',
+            badge: 'Sistema operativo',
+            title: 'Función del sistema operativo',
+            instruction: 'Explicá cuál es la función principal del sistema operativo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('sistema operativo')) c++;
+                if (v.includes('controla') || v.includes('gestiona') || v.includes('administra')) c++;
+                if (v.includes('computadora') || v.includes('equipo') || v.includes('recursos')) c++;
+                if (v.includes('programas') || v.includes('aplicaciones')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en lo que hace posible que la computadora funcione y se ejecuten los programas.',
+            explanation: 'El sistema operativo controla el funcionamiento de la computadora y permite ejecutar programas y aplicaciones.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Entorno',
+            title: 'Entorno informático básico',
+            instruction:
+                'Completá las frases sobre el entorno informático.<br><br>' +
+                '1. El ______ permite interactuar con la computadora.<br>' +
+                '2. El ______ organiza los archivos y programas del equipo.<br>' +
+                '3. Las ______ informáticas facilitan el trabajo diario.',
+            blanks: ['teclado', 'sistema operativo', 'herramientas'],
+            tutor: 'Pensá en cómo usás el teclado, el sistema operativo y las herramientas digitales.',
+            explanation: 'El teclado permite interactuar con la computadora, el sistema operativo organiza archivos y programas, y las herramientas informáticas facilitan el trabajo diario.'
+        },
+        {
+            type: 'text',
+            badge: 'Organización',
+            title: 'Organización de archivos y carpetas',
+            instruction: 'Explicá por qué es importante organizar archivos y carpetas.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('archivos') || v.includes('carpetas')) &&
+                    (v.includes('organizar') || v.includes('orden') || v.includes('clasificar')) &&
+                    (v.includes('encontrar') || v.includes('acceso rapido') || v.includes('buscar')) &&
+                    (v.includes('informacion') || v.includes('datos'))
+                );
+            },
+            tutor: 'Pensá en el tiempo que perdés cuando no encontrás un archivo.',
+            explanation: 'La organización de archivos y carpetas permite encontrar información fácilmente y mantener el orden digital.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Buenas prácticas',
+            title: 'Buenas prácticas con herramientas informáticas',
+            instruction: 'Seleccioná las buenas prácticas en el uso de herramientas informáticas.',
+            items: [
+                { text: 'Guardar archivos correctamente', correct: true },
+                { text: 'Desordenar carpetas', correct: false },
+                { text: 'Realizar copias de seguridad', correct: true },
+                { text: 'Eliminar información sin control', correct: false },
+                { text: 'Nombrar archivos de forma clara', correct: true }
+            ],
+            tutor: 'Pensá en cómo cuidar la información y evitar pérdidas de datos.',
+            explanation: 'Guardar archivos correctamente, nombrarlos de forma clara y hacer copias de seguridad protege la información y facilita el trabajo diario.'
+        },
+        {
+            type: 'text',
+            badge: 'Programas',
+            title: 'Programas básicos de oficina',
+            instruction: 'Explicá para qué se utilizan los programas básicos de oficina.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('programas') || v.includes('aplicaciones')) &&
+                    (v.includes('oficina') || v.includes('documentos') || v.includes('hojas de calculo') || v.includes('presentaciones')) &&
+                    (v.includes('redactar') || v.includes('escribir') || v.includes('organizar datos') || v.includes('tareas administrativas'))
+                );
+            },
+            tutor: 'Pensá en programas para crear textos, tablas de datos y presentaciones.',
+            explanation: 'Los programas básicos se utilizan para redactar documentos, organizar datos y realizar tareas administrativas.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Uso básico',
+            title: 'Afirmaciones sobre uso informático',
+            instruction: 'Marcá en verde las afirmaciones correctas sobre el uso de herramientas informáticas.',
+            items: [
+                { text: 'El sistema operativo permite ejecutar programas.', color: 'green' },
+                { text: 'Los archivos no necesitan organización.', color: 'red' },
+                { text: 'Las herramientas informáticas facilitan el trabajo.', color: 'green' }
+            ],
+            tutor: 'Pensá en cómo el orden digital y el sistema operativo influyen en tu trabajo.',
+            explanation: 'El uso adecuado de herramientas informáticas y la organización de archivos optimizan el trabajo y la organización.'
+        },
+        {
+            type: 'text',
+            badge: 'Síntesis',
+            title: 'Importancia de las herramientas informáticas',
+            instruction: 'Explicá brevemente la importancia de las herramientas informáticas en el trabajo diario.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('herramientas informaticas') || v.includes('informatica')) c++;
+                if (v.includes('eficiencia') || v.includes('eficiente') || v.includes('productividad')) c++;
+                if (v.includes('organizar informacion') || v.includes('organizacion') || v.includes('tareas')) c++;
+                if (v.includes('trabajo diario') || v.includes('ambito laboral') || v.includes('oficina')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en cómo impactan estas herramientas en tu día a día.',
+            explanation: 'Las herramientas informáticas son fundamentales para organizar información, agilizar tareas y mejorar la eficiencia laboral.'
+        }
+    ],
+
+    // ===================== ANÁLISIS =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Impacto',
+            title: 'Impacto en la eficiencia laboral',
+            instruction: 'Analizá cómo el uso de herramientas informáticas impacta en la eficiencia laboral.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('herramientas informaticas') || v.includes('informatica') || v.includes('tecnologia')) &&
+                    (v.includes('eficiencia') || v.includes('productividad') || v.includes('rendimiento')) &&
+                    (v.includes('tiempos') || v.includes('tiempo') || v.includes('optimizar') || v.includes('agilizar'))
+                );
+            },
+            tutor: 'Pensá en el tiempo que se ahorra al usar bien la computadora.',
+            explanation: 'El uso adecuado de herramientas informáticas mejora la eficiencia al optimizar tiempos, ordenar tareas y facilitar el acceso a la información.'
+        },
+        {
+            type: 'text',
+            badge: 'Desorden digital',
+            title: 'Consecuencias del desorden',
+            instruction: 'Analizá qué problemas puede generar una mala organización de archivos y carpetas.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('desorden') || v.includes('mala organizacion')) &&
+                    (v.includes('archivos') || v.includes('carpetas') || v.includes('informacion')) &&
+                    (v.includes('perdida de tiempo') || v.includes('tiempo') || v.includes('errores') || v.includes('dificultad') || v.includes('no encontrar'))
+                );
+            },
+            tutor: 'Pensá en lo que pasa cuando no encontrás un archivo importante.',
+            explanation: 'La mala organización genera pérdida de tiempo, errores y dificultad para localizar información importante.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Responsable',
+            title: 'Prácticas informáticas responsables',
+            instruction: 'Seleccioná las prácticas responsables en el uso de herramientas informáticas.',
+            items: [
+                { text: 'Ordenar archivos periódicamente', correct: true },
+                { text: 'Guardar información sin criterio', correct: false },
+                { text: 'Realizar copias de seguridad', correct: true },
+                { text: 'Actualizar programas', correct: true },
+                { text: 'Compartir archivos sin control', correct: false }
+            ],
+            tutor: 'Pensá en el cuidado y mantenimiento del sistema.',
+            explanation: 'Ordenar archivos, hacer copias de seguridad y actualizar programas protege la información y asegura un uso eficiente del sistema.'
+        },
+        {
+            type: 'text',
+            badge: 'SO',
+            title: 'Conocimiento del sistema operativo',
+            instruction: 'Analizá por qué es importante conocer el funcionamiento básico del sistema operativo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('sistema operativo') &&
+                    (v.includes('conocer') || v.includes('manejar') || v.includes('entender')) &&
+                    (v.includes('recursos') || v.includes('equipo') || v.includes('funcionamiento') || v.includes('errores'))
+                );
+            },
+            tutor: 'Pensá en cómo se usan las funciones básicas del equipo sin pedir ayuda todo el tiempo.',
+            explanation: 'Conocer el sistema operativo permite usar mejor los recursos del equipo y evitar errores en su funcionamiento.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Gestión',
+            title: 'Gestión informática',
+            instruction:
+                'Completá las frases sobre gestión informática.<br><br>' +
+                '1. Una mala gestión informática reduce la ______ del trabajo.<br>' +
+                '2. Las copias de ______ protegen la información almacenada.<br>' +
+                '3. La correcta gestión digital mejora la ______ laboral.',
+            blanks: ['eficiencia', 'seguridad', 'productividad'],
+            tutor: 'Pensá en la relación entre cuidado de datos y calidad del trabajo.',
+            explanation: 'La eficiencia, la seguridad y la productividad dependen de una correcta gestión informática.'
+        },
+        {
+            type: 'text',
+            badge: 'Programas',
+            title: 'Uso crítico de programas de oficina',
+            instruction: 'Analizá por qué es importante utilizar correctamente los programas de oficina.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('programas de oficina') || v.includes('procesador de texto') || v.includes('hoja de calculo')) &&
+                    (v.includes('correctamente') || v.includes('uso adecuado') || v.includes('utilizar bien')) &&
+                    (v.includes('errores') || v.includes('calidad del trabajo') || v.includes('resultados') || v.includes('optimizar'))
+                );
+            },
+            tutor: 'Pensá en los errores que se pueden evitar si conocés bien las funciones de los programas.',
+            explanation: 'El uso correcto de los programas de oficina evita errores, mejora la calidad del trabajo y optimiza los resultados.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Seguridad',
+            title: 'Acciones para la seguridad informática',
+            instruction: 'Seleccioná las acciones que favorecen la seguridad informática.',
+            items: [
+                { text: 'Actualizar el sistema', correct: true },
+                { text: 'Compartir contraseñas', correct: false },
+                { text: 'Usar contraseñas seguras', correct: true },
+                { text: 'Cerrar programas innecesarios', correct: true },
+                { text: 'Dejar siempre la sesión abierta', correct: false }
+            ],
+            tutor: 'Pensá en cómo proteger tus datos y el equipo.',
+            explanation: 'Actualizar el sistema, usar contraseñas seguras y cerrar programas innecesarios reduce riesgos y protege la información digital.'
+        },
+        {
+            type: 'text',
+            badge: 'Dependencia',
+            title: 'Dependencia tecnológica',
+            instruction: 'Analizá los riesgos de una dependencia excesiva de la tecnología.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('dependencia') || v.includes('depender demasiado')) &&
+                    (v.includes('tecnologia') || v.includes('herramientas informaticas')) &&
+                    (v.includes('fallas tecnicas') || v.includes('problemas') || v.includes('dificultades') || v.includes('alternativas'))
+                );
+            },
+            tutor: 'Pensá qué pasaría si el sistema falla y no tenés otra forma de trabajar.',
+            explanation: 'La dependencia excesiva puede generar dificultades ante fallas técnicas si no existen alternativas o conocimientos básicos.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Crítico',
+            title: 'Uso crítico de la informática',
+            instruction: 'Marcá en verde las afirmaciones correctas sobre el uso crítico de la informática.',
+            items: [
+                { text: 'El desorden digital afecta la productividad', color: 'green' },
+                { text: 'Las copias de seguridad son innecesarias', color: 'red' },
+                { text: 'El uso responsable de herramientas informáticas mejora el trabajo', color: 'green' }
+            ],
+            tutor: 'Pensá cómo influyen el orden y la responsabilidad en tu desempeño.',
+            explanation: 'El manejo responsable de la informática impacta directamente en la eficiencia laboral.'
+        },
+        {
+            type: 'text',
+            badge: 'Síntesis',
+            title: 'Uso consciente de herramientas informáticas',
+            instruction: 'Analizá brevemente la importancia del uso consciente de las herramientas informáticas.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('uso consciente') || v.includes('uso responsable')) &&
+                    (v.includes('eficiencia') || v.includes('productividad')) &&
+                    (v.includes('seguridad') || v.includes('proteccion de datos') || v.includes('organizacion'))
+                );
+            },
+            tutor: 'Pensá en cómo tus decisiones al usar la computadora impactan en el trabajo.',
+            explanation: 'El uso consciente de herramientas informáticas permite trabajar con mayor eficiencia, seguridad y organización.'
+        }
+    ],
+
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'Archivos',
+            title: 'Gestión de archivos en un caso real',
+            instruction: 'Imaginá una oficina con muchos documentos digitales y describí cómo debería organizarse la información en archivos y carpetas.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('archivos') || v.includes('documentos') || v.includes('carpetas')) &&
+                    (v.includes('organizar') || v.includes('ordenar') || v.includes('clasificar')) &&
+                    (v.includes('nombres claros') || v.includes('nombres descriptivos') || v.includes('facilitar la busqueda') || v.includes('acceso rapido'))
+                );
+            },
+            tutor: 'Pensá en crear carpetas por temas y usar nombres claros para cada archivo.',
+            explanation: 'La información debe organizarse en carpetas claras y nombradas correctamente para facilitar su localización.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Uso del equipo',
+            title: 'Uso del equipo en el trabajo',
+            instruction: 'Marcá en verde las acciones correctas sobre el uso del equipo informático.',
+            items: [
+                { text: 'Guardar archivos en cualquier carpeta sin criterio', color: 'red' },
+                { text: 'Nombrar archivos de forma clara', color: 'green' },
+                { text: 'Eliminar archivos sin revisar', color: 'red' }
+            ],
+            tutor: 'Pensá en cómo el orden evita errores y pérdidas de información.',
+            explanation: 'La organización digital mejora la eficiencia y reduce pérdidas de información.'
+        },
+        {
+            type: 'text',
+            badge: 'SO cotidiano',
+            title: 'Uso cotidiano del sistema operativo',
+            instruction: 'Analizá cómo el conocimiento básico del sistema operativo facilita el trabajo diario.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('sistema operativo') &&
+                    (v.includes('uso cotidiano') || v.includes('trabajo diario') || v.includes('tareas diarias')) &&
+                    (v.includes('rapidez') || v.includes('rapido') || v.includes('evitar errores') || v.includes('manejo de tareas'))
+                );
+            },
+            tutor: 'Pensá en cómo usás el explorador de archivos, accesos directos y configuraciones básicas.',
+            explanation: 'Conocer el sistema operativo permite ejecutar tareas con mayor rapidez y evitar errores frecuentes.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Seguridad',
+            title: 'Acciones de seguridad en escenarios reales',
+            instruction: 'Seleccioná las acciones adecuadas para proteger la información en el trabajo.',
+            items: [
+                { text: 'Usar contraseñas seguras', correct: true },
+                { text: 'Compartir claves con compañeros', correct: false },
+                { text: 'Realizar copias de seguridad', correct: true },
+                { text: 'Actualizar el sistema', correct: true },
+                { text: 'Dejar la sesión abierta al irse', correct: false }
+            ],
+            tutor: 'Pensá en cómo evitar accesos no autorizados y pérdidas de datos.',
+            explanation: 'Usar contraseñas seguras, hacer copias de seguridad y actualizar el sistema reduce riesgos y protege la información digital.'
+        },
+        {
+            type: 'text',
+            badge: 'Programas',
+            title: 'Programas básicos en tareas administrativas',
+            instruction: 'Analizá cómo los programas básicos facilitan las tareas administrativas en una situación concreta.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('programas') || v.includes('aplicaciones')) &&
+                    (v.includes('administrativas') || v.includes('oficina') || v.includes('trabajo')) &&
+                    (v.includes('crear documentos') || v.includes('organizar datos') || v.includes('procesos administrativos') || v.includes('formularios'))
+                );
+            },
+            tutor: 'Pensá en ejemplos como planillas de asistencia, informes o listados.',
+            explanation: 'Los programas básicos permiten crear documentos, organizar datos y optimizar procesos administrativos.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Prácticas',
+            title: 'Prácticas digitales en el trabajo',
+            instruction: 'Marcá en verde las prácticas digitales correctas.',
+            items: [
+                { text: 'Realizar copias de seguridad periódicas', color: 'green' },
+                { text: 'Trabajar sin guardar los cambios', color: 'red' },
+                { text: 'Cerrar programas innecesarios', color: 'green' }
+            ],
+            tutor: 'Pensá en prevenir pérdidas de información y fallos del sistema.',
+            explanation: 'Las prácticas responsables evitan pérdidas de información y fallas en el trabajo diario.'
+        },
+        {
+            type: 'text',
+            badge: 'Eficiencia',
+            title: 'Eficiencia y herramientas informáticas',
+            instruction: 'Analizá cómo el uso adecuado de herramientas informáticas mejora la eficiencia en un caso de trabajo concreto.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('herramientas informaticas') || v.includes('programas') || v.includes('aplicaciones')) &&
+                    (v.includes('eficiencia') || v.includes('productividad') || v.includes('rendimiento')) &&
+                    (v.includes('reducir tiempos') || v.includes('ordenar tareas') || v.includes('mejorar resultados'))
+                );
+            },
+            tutor: 'Pensá en un ejemplo donde usar bien un programa te ahorre mucho tiempo.',
+            explanation: 'El uso adecuado reduce tiempos, ordena tareas y mejora la productividad.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Organización',
+            title: 'Organización digital del trabajo',
+            instruction: 'Seleccioná acciones que mejoran la organización digital en un entorno laboral.',
+            items: [
+                { text: 'Ordenar carpetas por temas', correct: true },
+                { text: 'Guardar archivos sin nombre claro', correct: false },
+                { text: 'Eliminar archivos obsoletos', correct: true },
+                { text: 'Usar accesos directos', correct: true },
+                { text: 'Dejar archivos mezclados en el escritorio', correct: false }
+            ],
+            tutor: 'Pensá en cómo ordenar mejor tus archivos para encontrarlos rápido.',
+            explanation: 'Ordenar carpetas, eliminar archivos obsoletos y usar accesos directos facilita el acceso a la información y optimiza el trabajo.'
+        },
+        {
+            type: 'text',
+            badge: 'Responsabilidad',
+            title: 'Manejo responsable de la información',
+            instruction: 'Analizá la importancia del manejo responsable de la información digital en una situación de trabajo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('manejo responsable') || v.includes('responsabilidad digital') || v.includes('uso responsable')) &&
+                    (v.includes('informacion') || v.includes('datos')) &&
+                    (v.includes('proteger') || v.includes('seguridad') || v.includes('evitar errores') || v.includes('perdidas'))
+                );
+            },
+            tutor: 'Pensá en la confidencialidad y el cuidado de los datos que manejás.',
+            explanation: 'El manejo responsable protege la información y evita errores o pérdidas de datos.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Acciones',
+            title: 'Análisis de acciones informáticas',
+            instruction: 'Marcá en verde las acciones correctas en el uso de herramientas informáticas.',
+            items: [
+                { text: 'Organizar archivos por temas', color: 'green' },
+                { text: 'Descuidar la seguridad del equipo', color: 'red' },
+                { text: 'Usar herramientas informáticas de forma responsable', color: 'green' }
+            ],
+            tutor: 'Pensá cómo tus acciones influyen en la seguridad y eficiencia del trabajo.',
+            explanation: 'La aplicación correcta de herramientas informáticas favorece la eficiencia y la seguridad.'
+        }
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Uso diario',
+            title: 'Uso cotidiano de la computadora',
+            instruction: 'Seleccioná acciones correctas en el uso diario de la computadora.',
+            items: [
+                { text: 'Encender y apagar correctamente el equipo', correct: true },
+                { text: 'Guardar archivos sin orden', correct: false },
+                { text: 'Organizar carpetas', correct: true },
+                { text: 'Realizar copias de seguridad', correct: true },
+                { text: 'Dejar programas abiertos sin necesidad', correct: false }
+            ],
+            tutor: 'Pensá en cuidado, orden y seguridad al usar el equipo.',
+            explanation: 'Estas acciones favorecen un uso responsable y eficiente del equipo.'
+        },
+        {
+            type: 'text',
+            badge: 'Archivos',
+            title: 'Organización práctica de archivos',
+            instruction: 'Explicá cómo organizar archivos y carpetas para facilitar el trabajo diario.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('organizar') || v.includes('ordenar')) &&
+                    (v.includes('archivos') || v.includes('carpetas')) &&
+                    (v.includes('nombres claros') || v.includes('identificadas') || v.includes('acceso rapido') || v.includes('evitar perdidas'))
+                );
+            },
+            tutor: 'Pensá en usar nombres descriptivos y carpetas por tema o área.',
+            explanation: 'Organizar archivos en carpetas identificadas permite un acceso rápido y evita pérdidas de información.'
+        },
+        {
+            type: 'blanks',
+            badge: 'Buenas prácticas',
+            title: 'Buenas prácticas digitales',
+            instruction:
+                'Completá las frases sobre buenas prácticas informáticas.<br><br>' +
+                '1. La correcta ______ de archivos mejora la eficiencia laboral.<br>' +
+                '2. Las ______ de seguridad protegen la información digital.<br>' +
+                '3. La ______ del sistema reduce fallas y riesgos.',
+            blanks: ['organización', 'copias', 'actualización'],
+            tutor: 'Pensá en orden, copias de seguridad y mantenimiento del sistema.',
+            explanation: 'La organización, las copias de seguridad y la actualización del sistema aseguran un uso adecuado de la informática.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Responsable',
+            title: 'Acciones informáticas responsables',
+            instruction: 'Marcá en verde las acciones informáticas correctas.',
+            items: [
+                { text: 'Guardar el trabajo antes de cerrar un programa', color: 'green' },
+                { text: 'Descargar archivos sin control', color: 'red' },
+                { text: 'Actualizar el sistema operativo', color: 'green' }
+            ],
+            tutor: 'Pensá en prevenir problemas en lugar de resolverlos después.',
+            explanation: 'Las acciones responsables reducen riesgos y errores informáticos.'
+        },
+        {
+            type: 'text',
+            badge: 'Programas',
+            title: 'Programas básicos en el trabajo',
+            instruction: 'Explicá para qué se utilizan los programas básicos en el trabajo administrativo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('programas basicos') || v.includes('procesador de texto') || v.includes('hoja de calculo') || v.includes('presentaciones')) &&
+                    (v.includes('crear documentos') || v.includes('registrar datos') || v.includes('organizar informacion') || v.includes('tareas administrativas'))
+                );
+            },
+            tutor: 'Pensá en redactar informes, listas o planillas de control.',
+            explanation: 'Los programas básicos se utilizan para crear documentos, registrar datos y organizar información administrativa.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Seguridad',
+            title: 'Prácticas de seguridad informática',
+            instruction: 'Seleccioná las prácticas que favorecen la seguridad informática.',
+            items: [
+                { text: 'Usar contraseñas seguras', correct: true },
+                { text: 'Compartir claves con otras personas', correct: false },
+                { text: 'Cerrar sesión al finalizar', correct: true },
+                { text: 'Actualizar programas', correct: true },
+                { text: 'Dejar el equipo desbloqueado', correct: false }
+            ],
+            tutor: 'Pensá en proteger los datos del equipo y de la institución.',
+            explanation: 'Estas prácticas protegen la información y el equipo de trabajo.'
+        },
+        {
+            type: 'text',
+            badge: 'Eficiencia',
+            title: 'Eficiencia laboral y herramientas',
+            instruction: 'Explicá cómo el uso adecuado de herramientas informáticas mejora la eficiencia laboral.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('herramientas informaticas') || v.includes('programas') || v.includes('aplicaciones')) &&
+                    (v.includes('eficiencia') || v.includes('productividad') || v.includes('rendimiento')) &&
+                    (v.includes('reducir tiempos') || v.includes('ordenar tareas') || v.includes('mejorar resultados'))
+                );
+            },
+            tutor: 'Pensá en ejemplos concretos donde una herramienta te ahorre tiempo.',
+            explanation: 'El uso adecuado reduce tiempos, ordena tareas y mejora la productividad.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Organización',
+            title: 'Prácticas digitales de organización',
+            instruction: 'Marcá en verde las prácticas correctas de organización digital.',
+            items: [
+                { text: 'Nombrar archivos de forma clara', color: 'green' },
+                { text: 'Trabajar con archivos desordenados', color: 'red' },
+                { text: 'Eliminar archivos obsoletos', color: 'green' }
+            ],
+            tutor: 'Pensá en cómo el orden digital te ayuda a trabajar más rápido.',
+            explanation: 'La organización digital mejora el rendimiento laboral.'
+        },
+        {
+            type: 'text',
+            badge: 'Responsabilidad',
+            title: 'Responsabilidad digital',
+            instruction: 'Explicá la importancia del manejo responsable de la información digital.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('responsabilidad digital') || v.includes('manejo responsable') || v.includes('uso responsable')) &&
+                    (v.includes('informacion') || v.includes('datos')) &&
+                    (v.includes('seguridad') || v.includes('proteger') || v.includes('evitar perdidas') || v.includes('etica'))
+                );
+            },
+            tutor: 'Pensá en la importancia de cuidar los datos propios y ajenos.',
+            explanation: 'El manejo responsable protege la información y evita errores o pérdidas de datos.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Práctica',
+            title: 'Práctica adecuada de la informática',
+            instruction: 'Seleccioná acciones que reflejan un uso adecuado de herramientas informáticas.',
+            items: [
+                { text: 'Organizar archivos', correct: true },
+                { text: 'Revisar el trabajo antes de cerrar', correct: true },
+                { text: 'Usar el equipo sin cuidado', correct: false },
+                { text: 'Realizar copias de seguridad', correct: true },
+                { text: 'Ignorar mensajes de actualización', correct: false }
+            ],
+            tutor: 'Pensá en orden, cuidado y responsabilidad al usar la computadora.',
+            explanation: 'La práctica adecuada de la informática se basa en orden, cuidado y responsabilidad.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
